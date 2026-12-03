@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>HardcoreWorld</AssemblyName>
+    <RootNamespace>HardcoreWorld</RootNamespace>
+    <Description>ハードコア死亡時に同じ設定の新しいワールドを生成する TShock プラグイン</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- TShock の依存（TerrariaServer / OTAPI / Newtonsoft.Json など）は
+         パッケージ参照でまとめて解決する。サーバー側とバージョンを揃えること。 -->
+    <PackageReference Include="TShock" Version="$(TShockVersion)" />
+    <PackageReference Include="Newtonsoft.Json" Version="$(NewtonsoftJsonVersion)" />
+  </ItemGroup>
+
+  <!--
+    ビルド後に ServerPlugins へ配置する。
+    TShockServerDir が空のときは何もしない。
+    依存 DLL はコピーしない（サーバーが持っているものを使う）。
+  -->
+  <Target Name="DeployToTShock" AfterTargets="Build" Condition="'$(TShockServerDir)' != ''">
+    <MakeDir Directories="$(TShockServerDir)\ServerPlugins" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TShockServerDir)\ServerPlugins" />
+    <Message Importance="high"
+             Text="Deployed $(TargetFileName) to $(TShockServerDir)\ServerPlugins" />
+  </Target>
+
+</Project>

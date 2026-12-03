@@ -1,0 +1,29 @@
+<Project>
+
+  <!--
+    TShock プラグイン共通設定。
+    新しいプラグインを作るときは、このファイルごとテンプレートを複製する。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!-- TShock / Terraria のバージョン。サーバー配布物と必ず揃える。 -->
+    <TShockVersion>6.2.1</TShockVersion>
+    <NewtonsoftJsonVersion>13.0.4</NewtonsoftJsonVersion>
+
+    <!--
+      配置先サーバーのルート（TShock.Server.exe があるフォルダ）。
+      環境変数 TSHOCK_SERVER_DIR を設定するか、ビルド時に
+      -p:TShockServerDir=... を渡すと、ビルド後に ServerPlugins へ自動コピーする。
+      未設定ならコピーしない。
+    -->
+    <TShockServerDir Condition="'$(TShockServerDir)' == ''">$(TSHOCK_SERVER_DIR)</TShockServerDir>
+  </PropertyGroup>
+
+</Project>
